@@ -300,11 +300,11 @@ body.menu-open .mm-link:nth-child(6) { transition-delay: .5s }
 .marquee { overflow: hidden; padding: .6rem 0; -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
 .marquee-track {
   display: flex; align-items: center; gap: 3.5rem; width: max-content;
-  animation: marq var(--marq-dur, 60s) linear infinite;
+  will-change: transform;
 }
-.marquee:hover .marquee-track { animation-play-state: paused; }
-@keyframes marq { to { transform: translateX(-50%); } }
-.mt-rev { animation-direction: reverse; }
+.drag-wrap { cursor: grab; user-select: none; -webkit-user-select: none; touch-action: pan-y; }
+.drag-wrap.dragging { cursor: grabbing; }
+.drag-wrap.dragging a, .drag-wrap.dragging span { pointer-events: none; }
 .marquee-track span {
   font-family: var(--serif); font-weight: 500; white-space: nowrap;
   font-size: clamp(2.6rem, 6vw, 5rem); line-height: 1.1;
@@ -321,9 +321,8 @@ body.menu-open .mm-link:nth-child(6) { transition-delay: .5s }
 .fc-marquee { overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); }
 .fc-track {
   display: flex; gap: 1.2rem; width: max-content; padding: 1rem .6rem;
-  animation: marq 55s linear infinite;
+  will-change: transform;
 }
-.fc-marquee:hover .fc-track { animation-play-state: paused; }
 .fc-card {
   width: 230px; flex: none; border-radius: 16px; overflow: hidden;
   background: var(--n-card); border: 1px solid var(--n-line-soft);
@@ -347,9 +346,8 @@ body.menu-open .mm-link:nth-child(6) { transition-delay: .5s }
 .jr-marquee { overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); }
 .jr-track {
   display: flex; gap: 1.4rem; width: max-content; padding: .6rem;
-  animation: marq 70s linear infinite reverse;
+  will-change: transform;
 }
-.jr-marquee:hover .jr-track { animation-play-state: paused; }
 .jr-card {
   width: 340px; flex: none; padding: 26px 28px;
   background: linear-gradient(160deg, rgba(201, 163, 92, .05), transparent 55%), var(--n-card);
@@ -417,9 +415,6 @@ body.menu-open .mm-link:nth-child(6) { transition-delay: .5s }
 .no-motion .hero-img { transform: scale(1.05); }
 
 /* ---------- responsive ---------- */
-@media (prefers-reduced-motion: reduce) {
-  .marquee-track, .fc-track, .jr-track { animation: none; }
-}
 @media (max-width: 860px) {
   .lnav-links { display: none; }
   .burger { display: flex; }

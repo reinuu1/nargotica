@@ -60,6 +60,95 @@
   document.getElementById('newsTrack').innerHTML = jrHtml + jrHtml;
 
   if (window.NARGO_bindMagnetic) NARGO_bindMagnetic(document);
+
+  /* ================= marquee-uri infinite cu drag ================= */
+  function dragMarquee(track, speed) {
+    const wrap = track.parentElement;
+    wrap.classList.add('drag-wrap');
+    track.querySelectorAll('img, a').forEach(el => { el.draggable = false; });
+
+    let half = 0;
+    const measure = () => { half = track.scrollWidth / 2; };
+    measure();
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(measure);
+    window.addEventListener('resize', measure);
+    track.querySelectorAll('img').forEach(img => img.addEventListener('load', measure));
+
+    let offset = 0, dragging = false, lastX = 0, lastT = 0, vel = 0, moved = 0;
+    const canHover = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+    let hover = false;
+    if (canHover) {
+      wrap.addEventListener('mouseenter', () => { hover = true; });
+      wrap.addEventListener('mouseleave', () => { hover = false; });
+    }
+
+    const MAX_VEL = 2600;   /* px/s — limită contra evenimentelor coalesced */
+
+    wrap.addEventListener('pointerdown', e => {
+      dragging = true; moved = 0; vel = 0;
+      lastX = e.clientX; lastT = performance.now();
+      wrap.classList.add('dragging');
+      try { wrap.setPointerCapture(e.pointerId); } catch (err) { /* capture opțional */ }
+    });
+    wrap.addEventListener('pointermove', e => {
+      if (!dragging) return;
+      const dx = e.clientX - lastX;
+      lastX = e.clientX;
+      moved += Math.abs(dx);
+      offset += dx;
+      const now = performance.now();
+      const dt = Math.max(8, now - lastT);
+      lastT = now;
+      const inst = Math.max(-MAX_VEL, Math.min(MAX_VEL, (dx / dt) * 1000));
+      vel = vel * 0.75 + inst * 0.25;
+    });
+    const endDrag = () => {
+      if (!dragging) return;
+      dragging = false;
+      wrap.classList.remove('dragging');
+    };
+    wrap.addEventListener('pointerup', endDrag);
+    wrap.addEventListener('pointercancel', endDrag);
+    wrap.addEventListener('lostpointercapture', endDrag);
+    /* un drag nu trebuie să declanșeze click pe card */
+    wrap.addEventListener('click', e => {
+      if (moved > 8) { e.preventDefault(); e.stopPropagation(); }
+    }, true);
+
+    /* un pas de animație; separat de rAF ca să fie testabil și robust */
+    function step(dtMs) {
+      const dt = Math.min(64, dtMs) / 1000;
+      if (!dragging) {
+        if (Math.abs(vel) > 15) {
+          offset += vel * dt;                    /* inerție după eliberare */
+          vel *= Math.pow(0.0025, dt);           /* frânare exponențială */
+        } else {
+          vel = 0;
+          if (!hover && !reduced) offset += speed * dt;   /* auto-scroll */
+        }
+      }
+      if (half > 0) {
+        const o = ((offset % half) + half) % half;        /* 0..half */
+        track.style.transform = `translate3d(${o - half}px,0,0)`;
+      }
+    }
+
+    let prev = performance.now();
+    (function frame(now) {
+      step(now - prev);
+      prev = now;
+      requestAnimationFrame(frame);
+    })(prev);
+
+    return { step, measure, track };
+  }
+
+  window.NARGO_MARQUEES = [
+    dragMarquee(document.getElementById('marqueeBrands'), -42),
+    dragMarquee(document.getElementById('marqueeCats'), 34),
+    dragMarquee(document.getElementById('flavorTrack'), -48),
+    dragMarquee(document.getElementById('newsTrack'), 38)
+  ];
   if (reduced) {
     document.body.classList.add('no-motion');
     document.getElementById('glow').style.opacity = .8;
