@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nargotica — Arta fumului</title>
+<meta name="description" content="Nargotica — enciclopedia cinematică a aromelor de narghilea. Descoperă ritualul frunzei dark, colecția de sute de arome și rețetele mixologilor.">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/landing.css">
+</head>
+<body class="landing">
+
+<!-- ================= NAV ================= -->
+<nav class="lnav" id="lnav">
+  <a class="lnav-logo" href="index.html"><span>◆</span> NARGOTICA</a>
+  <div class="lnav-links">
+    <a href="#ritual" data-scroll>Ritualul</a>
+    <a href="#colectie" data-scroll>Colecția</a>
+    <a href="catalog.html">Catalog</a>
+    <a href="catalog.html#/mixuri">Mixuri</a>
+    <a href="catalog.html#/ghid">Ghid</a>
+  </div>
+</nav>
+
+<!-- ================= HERO ================= -->
+<section class="hero" id="hero">
+  <div class="hero-bg">
+    <img src="images/site/leaf.png" alt="" class="hero-img" id="heroImg">
+    <div class="hero-shade"></div>
+  </div>
+  <div class="hero-content">
+    <p class="u-overline hero-line" data-intro>Enciclopedia aromelor de narghilea</p>
+    <h1 class="hero-title">
+      <span class="hero-word" data-intro>Arta</span>
+      <span class="hero-word hero-word--italic" data-intro>fumului</span>
+    </h1>
+    <p class="hero-sub" data-intro>Sute de arome degustate și descrise. Un singur loc unde frunza dark,
+      căldura și fumul își spun povestea — lent, ca orice lucru făcut bine.</p>
+    <div class="hero-cta" data-intro>
+      <a class="btn btn-solid magnetic" data-magnet=".25" href="catalog.html">Explorează catalogul</a>
+      <a class="btn btn-ghost magnetic" data-magnet=".25" href="#ritual" data-scroll>Descoperă ritualul</a>
+    </div>
+  </div>
+  <div class="hero-scroll" data-intro>
+    <span></span>
+    <p>scroll</p>
+  </div>
+</section>
+
+<!-- ================= RITUAL (pinned HMD sequence) ================= -->
+<section class="ritual" id="ritual">
+  <div class="ritual-stage" id="ritualStage">
+    <p class="u-overline ritual-kicker" id="ritualKicker">Ritualul</p>
+
+    <div class="ritual-scene">
+      <img class="ritual-bowl" src="images/site/bowl.png" alt="Creuzet cu tutun dark leaf">
+      <img class="ritual-hmd" id="hmd" src="images/site/hmd.png" alt="Heat management device">
+      <div class="ritual-glow" id="glow"></div>
+      <div class="ritual-smoke">
+        <i class="puff p1"></i><i class="puff p2"></i><i class="puff p3"></i>
+      </div>
+    </div>
+
+    <div class="ritual-step step-1">
+      <span class="step-no">01</span>
+      <h3>Frunza dark</h3>
+      <p>Tutun întunecat, glazurat în melasă, presat lejer în creuzet. Aici se decide jumătate din sesiune.</p>
+    </div>
+    <div class="ritual-step step-2">
+      <span class="step-no">02</span>
+      <h3>Căldura</h3>
+      <p>HMD-ul coboară peste creuzet și așază căldura uniform. Fără ars, fără grabă — doar control.</p>
+    </div>
+    <div class="ritual-step step-3">
+      <span class="step-no">03</span>
+      <h3>Fumul</h3>
+      <p>Dens, cremos, stratificat. Recompensa celor care nu s-au grăbit la pașii unu și doi.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= EXPAND (image expansion on scroll) ================= -->
+<section class="expand" id="expand">
+  <div class="expand-head">
+    <p class="u-overline" data-reveal>Manifest</p>
+    <h2 class="xl-serif" data-reveal>Fumul este <em>limbajul</em>.<br>Aroma este povestea.</h2>
+  </div>
+  <div class="expand-pin">
+    <div class="expand-frame" id="expandFrame">
+      <img src="images/site/smoke.png" alt="Fum de narghilea pe fundal negru">
+      <p class="expand-caption" id="expandCaption">„Fiecare aromă are un caracter. Noi doar îl punem în cuvinte."</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= COLECTIA ================= -->
+<section class="collection" id="colectie">
+  <div class="col-head">
+    <p class="u-overline" data-reveal>Colecția</p>
+    <h2 class="xl-serif" data-reveal>Biblioteca <em>aromelor</em></h2>
+  </div>
+
+  <div class="stats" data-reveal>
+    <div class="stat"><span class="stat-num" data-count="367">0</span><span class="stat-lbl">arome degustate</span></div>
+    <div class="stat"><span class="stat-num" data-count="30">0</span><span class="stat-lbl">branduri</span></div>
+    <div class="stat"><span class="stat-num" data-count="14">0</span><span class="stat-lbl">rețete de mix</span></div>
+  </div>
+
+  <ul class="feat-list">
+    <li data-reveal>
+      <a href="catalog.html#/aroma/ds-blueberry-blast">
+        <span class="feat-idx">01</span>
+        <span class="feat-name">Blueberry Blast</span>
+        <span class="feat-meta">Darkside · explozie de afine pe frunză dark</span>
+        <span class="feat-arrow">→</span>
+      </a>
+    </li>
+    <li data-reveal>
+      <a href="catalog.html#/aroma/bonche-vanilla">
+        <span class="feat-idx">02</span>
+        <span class="feat-name">Vanilla 21</span>
+        <span class="feat-meta">Bonche · vanilie de Madagascar, tărie 5/5</span>
+        <span class="feat-arrow">→</span>
+      </a>
+    </li>
+    <li data-reveal>
+      <a href="catalog.html#/aroma/maduro-creed-aventus">
+        <span class="feat-idx">03</span>
+        <span class="feat-name">Creed Aventus</span>
+        <span class="feat-meta">Maduro · parfum de nișă în creuzet</span>
+        <span class="feat-arrow">→</span>
+      </a>
+    </li>
+    <li data-reveal>
+      <a href="catalog.html#/aroma/mh-rocketman">
+        <span class="feat-idx">04</span>
+        <span class="feat-name">Rocketman</span>
+        <span class="feat-meta">Musthave · feijoa legendară</span>
+        <span class="feat-arrow">→</span>
+      </a>
+    </li>
+    <li data-reveal>
+      <a href="catalog.html#/aroma/umbra-pinkman-136">
+        <span class="feat-idx">05</span>
+        <span class="feat-name">Pinkman 136</span>
+        <span class="feat-meta">Umbra · profilul roz, made in România</span>
+        <span class="feat-arrow">→</span>
+      </a>
+    </li>
+  </ul>
+
+  <div class="col-cta" data-reveal>
+    <a class="btn btn-ghost magnetic" data-magnet=".25" href="catalog.html">Vezi toate cele 367 de arome</a>
+  </div>
+</section>
+
+<!-- ================= LOUNGE ================= -->
+<section class="lounge">
+  <div class="lounge-bg">
+    <img src="images/site/lounge.png" alt="" data-parallax data-speed="-14">
+    <div class="lounge-shade"></div>
+  </div>
+  <blockquote data-reveal>
+    <p class="xl-serif">„Narghileaua bună <em>nu se grăbește</em>."</p>
+    <cite>— orice mixolog care se respectă</cite>
+  </blockquote>
+</section>
+
+<!-- ================= CTA ================= -->
+<section class="final">
+  <p class="u-overline" data-reveal>Nargotica</p>
+  <h2 class="final-title" data-reveal>Intră în <em>colecție</em>.</h2>
+  <a class="btn btn-solid btn-big magnetic" data-magnet=".3" href="catalog.html" data-reveal>Deschide catalogul</a>
+  <footer class="lfooter">
+    <p>Nargotica — construit cu pasiune pentru fum bun.</p>
+    <p class="lfooter-small">18+ · Fumatul dăunează grav sănătății.</p>
+  </footer>
+</section>
+
+<script src="js/vendor/gsap.min.js"></script>
+<script src="js/vendor/ScrollTrigger.min.js"></script>
+<script src="js/vendor/lenis.min.js"></script>
+<script src="js/cursor.js"></script>
+<script src="js/landing.js"></script>
+</body>
+</html>

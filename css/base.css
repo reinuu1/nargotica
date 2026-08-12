@@ -1,0 +1,71 @@
+/* ============ Nargotica — shared premium foundation ============ */
+
+/* ---------- fonts (local) ---------- */
+@font-face { font-family: 'Cormorant Garamond'; font-weight: 400; font-style: normal; font-display: swap; src: url('../fonts/cormorant-garamond-400-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Cormorant Garamond'; font-weight: 500; font-style: normal; font-display: swap; src: url('../fonts/cormorant-garamond-500-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Cormorant Garamond'; font-weight: 600; font-style: normal; font-display: swap; src: url('../fonts/cormorant-garamond-600-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Cormorant Garamond'; font-weight: 400; font-style: italic; font-display: swap; src: url('../fonts/cormorant-garamond-400-italic.woff2') format('woff2'); }
+@font-face { font-family: 'Manrope'; font-weight: 300; font-style: normal; font-display: swap; src: url('../fonts/manrope-300-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Manrope'; font-weight: 400; font-style: normal; font-display: swap; src: url('../fonts/manrope-400-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Manrope'; font-weight: 500; font-style: normal; font-display: swap; src: url('../fonts/manrope-500-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Manrope'; font-weight: 600; font-style: normal; font-display: swap; src: url('../fonts/manrope-600-normal.woff2') format('woff2'); }
+
+:root {
+  --n-black: #070605;
+  --n-coal: #0d0b09;
+  --n-card: #14110d;
+  --n-line: rgba(201, 163, 92, .14);
+  --n-line-soft: rgba(245, 239, 230, .08);
+  --n-text: #efe9dd;
+  --n-muted: #96907f;
+  --n-gold: #c9a35c;
+  --n-gold-soft: #e0c68e;
+  --n-amber: #e8842c;
+  --serif: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  --sans: 'Manrope', 'Segoe UI', system-ui, sans-serif;
+  --ease-lux: cubic-bezier(.22, 1, .36, 1);
+}
+
+::selection { background: rgba(201, 163, 92, .28); color: #fff; }
+
+::-webkit-scrollbar { width: 9px; }
+::-webkit-scrollbar-track { background: var(--n-black); }
+::-webkit-scrollbar-thumb { background: #2a251d; border-radius: 99px; }
+::-webkit-scrollbar-thumb:hover { background: #40382b; }
+
+/* ---------- custom cursor ---------- */
+@media (pointer: fine) {
+  body.has-cursor, body.has-cursor a, body.has-cursor button,
+  body.has-cursor select, body.has-cursor input, body.has-cursor [onclick] { cursor: none; }
+}
+.cursor-dot, .cursor-ring {
+  position: fixed; top: 0; left: 0; pointer-events: none; z-index: 9999;
+  border-radius: 50%; transform: translate(-50%, -50%);
+  display: none;
+}
+@media (pointer: fine) {
+  .cursor-dot, .cursor-ring { display: block; }
+}
+.cursor-dot {
+  width: 5px; height: 5px; background: var(--n-gold-soft);
+  transition: opacity .3s;
+}
+.cursor-ring {
+  width: 34px; height: 34px; border: 1px solid rgba(201, 163, 92, .55);
+  transition: width .35s var(--ease-lux), height .35s var(--ease-lux),
+              border-color .35s, background-color .35s, opacity .3s;
+}
+.cursor-ring.is-hover {
+  width: 62px; height: 62px;
+  border-color: rgba(201, 163, 92, .9);
+  background: rgba(201, 163, 92, .07);
+}
+.cursor-ring.is-down { width: 26px; height: 26px; }
+
+/* ---------- shared micro-interactions ---------- */
+.magnetic { display: inline-block; will-change: transform; }
+
+.u-overline {
+  font-family: var(--sans); font-weight: 500; font-size: .68rem;
+  letter-spacing: .42em; text-transform: uppercase; color: var(--n-gold);
+}
