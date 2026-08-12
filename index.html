@@ -20,7 +20,27 @@
     <a href="catalog.html#/mixuri">Mixuri</a>
     <a href="catalog.html#/ghid">Ghid</a>
   </div>
+  <div class="lnav-actions">
+    <button class="search-pill" data-palette aria-label="Caută">
+      <span class="sp-icon">⌕</span><span class="sp-text">Caută</span><kbd>Ctrl K</kbd>
+    </button>
+    <button class="burger" id="burger" aria-label="Meniu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
 </nav>
+
+<div class="mobile-menu" id="mobileMenu">
+  <div class="mm-inner">
+    <a href="#ritual" data-scroll class="mm-link">Ritualul</a>
+    <a href="#colectie" data-scroll class="mm-link">Colecția</a>
+    <a href="catalog.html" class="mm-link">Catalog</a>
+    <a href="catalog.html#/mixuri" class="mm-link">Mixuri</a>
+    <a href="catalog.html#/ghid" class="mm-link">Ghidul începătorului</a>
+    <button class="mm-link mm-search" data-palette>Caută ⌕</button>
+  </div>
+  <p class="mm-foot">Nargotica — arta fumului</p>
+</div>
 
 <!-- ================= HERO ================= -->
 <section class="hero" id="hero">
@@ -154,6 +174,38 @@
   </div>
 </section>
 
+<!-- ================= MARQUEE BRANDURI ================= -->
+<section class="brandwall" aria-hidden="true">
+  <div class="marquee">
+    <div class="marquee-track mt-slow" id="marqueeBrands"></div>
+  </div>
+  <div class="marquee">
+    <div class="marquee-track mt-rev" id="marqueeCats"></div>
+  </div>
+</section>
+
+<!-- ================= CARUSEL AROME ================= -->
+<section class="fcarousel">
+  <div class="col-head" style="padding:0 clamp(1.4rem,7vw,8rem)">
+    <p class="u-overline" data-reveal>Alese de mixolog</p>
+    <h2 class="xl-serif" data-reveal>În rotație <em>săptămâna asta</em></h2>
+  </div>
+  <div class="fc-marquee">
+    <div class="fc-track" id="flavorTrack"></div>
+  </div>
+</section>
+
+<!-- ================= JURNAL (news infinit) ================= -->
+<section class="journal">
+  <div class="col-head" style="padding:0 clamp(1.4rem,7vw,8rem)">
+    <p class="u-overline" data-reveal>Jurnal</p>
+    <h2 class="xl-serif" data-reveal>Noutăți din <em>lumea fumului</em></h2>
+  </div>
+  <div class="jr-marquee">
+    <div class="jr-track" id="newsTrack"></div>
+  </div>
+</section>
+
 <!-- ================= LOUNGE ================= -->
 <section class="lounge">
   <div class="lounge-bg">
@@ -180,6 +232,15 @@
 <script src="js/vendor/gsap.min.js"></script>
 <script src="js/vendor/ScrollTrigger.min.js"></script>
 <script src="js/vendor/lenis.min.js"></script>
+<script src="js/data-core.js"></script>
+<script src="js/data-1.js"></script>
+<script src="js/data-2.js"></script>
+<script src="js/data-3.js"></script>
+<script src="js/data-4.js"></script>
+<script src="js/data-5.js"></script>
+<script src="js/data-6.js"></script>
+<script src="js/reviews.js"></script>
+<script src="js/search.js"></script>
 <script src="js/cursor.js"></script>
 <script src="js/landing.js"></script>
 </body>

@@ -69,7 +69,7 @@
         <div class="fcard-name">${esc(f.n)}</div>
         <div class="fcard-sub">${esc(f.t || b.name)}</div>
         <div class="fcard-notes">${f.no.slice(0, 3).map(esc).join(' · ')}</div>
-        <div class="fcard-foot"><span class="price">${priceLabel(f)}</span>${dots(f.s)}</div>
+        <div class="fcard-foot"><span class="price">${priceLabel(f)}</span><span class="foot-right">${window.NARGO_REV ? NARGO_REV.badge(f.id) : ''}${dots(f.s)}</span></div>
       </div>
     </article>`;
   }
@@ -176,9 +176,11 @@
             <p>${inMixes.map(m => `<a href="#/mixuri">${esc(m.name)}</a>`).join(' · ')}</p></div>` : ''}
         </div>
       </div>
+      ${window.NARGO_REV ? NARGO_REV.sectionHtml(f.id) : ''}
       <h2 class="section-title">Arome înrudite</h2>
       <div class="grid">${related.map(card).join('')}</div>
     `;
+    if (window.NARGO_REV) NARGO_REV.bind(app, () => renderDetail(id));
     revealCards();
     window.scrollTo(0, 0);
   }
@@ -226,7 +228,10 @@
       <h1 class="page-title">Rețete de mixuri</h1>
       <p class="page-sub">Combinații testate în creuzet, cu proporții. Regula de aur: aroma dominantă 50–60%, aroma de susținere 30–40%, accentul 10–20%. Amestecă bine și lasă mixul 10 minute să se „împrietenească".</p>
       <div class="mix-grid">
-        ${DB.mixes.map(m => `<article class="mcard">
+        ${DB.mixes.map(m => {
+          const mid = 'mix:' + m.name;
+          const st = window.NARGO_REV ? NARGO_REV.stats(mid) : { count: 0 };
+          return `<article class="mcard">
           <span class="mtype">${esc(m.type)}</span>
           <h3>${esc(m.name)}</h3>
           <ul>${m.items.map(i => {
@@ -235,8 +240,19 @@
             return `<li><span class="pct">${i.p}%</span>${label}</li>`;
           }).join('')}</ul>
           <p>${esc(m.desc)}</p>
-        </article>`).join('')}
+          <div class="mix-rate" data-mix="${esc(mid)}" title="Notează mixul">
+            <span class="mix-rate-stars">${[1, 2, 3, 4, 5].map(i => `<button class="mstar ${st.count && i <= Math.round(st.avg) ? 'on' : ''}" data-v="${i}">★</button>`).join('')}</span>
+            <span class="mix-rate-info">${st.count ? st.avg.toFixed(1) + ' · ' + st.count + (st.count === 1 ? ' notă' : ' note') : 'notează primul'}</span>
+          </div>
+        </article>`;
+        }).join('')}
       </div>`;
+    app.querySelectorAll('.mix-rate').forEach(mr => {
+      mr.querySelectorAll('.mstar').forEach(b => b.addEventListener('click', () => {
+        NARGO_REV.add(mr.dataset.mix, { s: +b.dataset.v, n: 'Anonim' });
+        renderMixes();
+      }));
+    });
     revealCards();
     window.scrollTo(0, 0);
   }
@@ -294,6 +310,37 @@
     renderCatalog();
   });
 
-  window.addEventListener('hashchange', route);
+  /* route transitions (View Transitions API, cu fallback) */
+  const noMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function routeAnimated() {
+    if (!noMotion && document.startViewTransition) document.startViewTransition(route);
+    else route();
+  }
+  window.addEventListener('hashchange', routeAnimated);
   route();
+
+  /* 3D tilt pe carduri (doar pointer fin, fără reduced-motion) */
+  if (window.matchMedia('(pointer: fine)').matches && !noMotion) {
+    let tilted = null;
+    app.addEventListener('pointermove', e => {
+      const c = e.target.closest('.fcard');
+      if (!c) return;
+      if (tilted && tilted !== c) resetTilt();
+      tilted = c;
+      const r = c.getBoundingClientRect();
+      const px = (e.clientX - r.left) / r.width - 0.5;
+      const py = (e.clientY - r.top) / r.height - 0.5;
+      c.style.transition = 'transform .12s ease-out';
+      c.style.transform = `translateY(-6px) perspective(700px) rotateX(${(-py * 5).toFixed(2)}deg) rotateY(${(px * 6).toFixed(2)}deg)`;
+    });
+    app.addEventListener('pointerout', e => {
+      if (tilted && !tilted.contains(e.relatedTarget)) resetTilt();
+    });
+    function resetTilt() {
+      if (!tilted) return;
+      tilted.style.transition = '';
+      tilted.style.transform = '';
+      tilted = null;
+    }
+  }
 })();

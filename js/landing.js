@@ -4,6 +4,62 @@
 
   const forceMotion = /[?&]motion=1/.test(location.search);
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches && !forceMotion;
+
+  /* ================= conținut dinamic (rulează mereu) ================= */
+
+  /* burger / meniu mobil */
+  const burger = document.getElementById('burger');
+  burger.addEventListener('click', () => document.body.classList.toggle('menu-open'));
+  document.querySelectorAll('.mm-link').forEach(a =>
+    a.addEventListener('click', () => document.body.classList.remove('menu-open')));
+
+  /* marquee branduri + categorii */
+  const brandNames = Object.values(DB.brands).map(b => b.name.replace(/\s*\(.*\)/, ''));
+  const catNames = ['Fructat', 'Tropical', 'Desert', 'Fresh & Ice', 'Citric', 'Cremos',
+    'Condimentat', 'Băuturi', 'Floral', 'Ceai & Cafea', 'Candy', 'Tobacco'];
+  const marq = (names) => (names.map(n => `<span>${n}</span><i>◆</i>`).join('')).repeat(2);
+  document.getElementById('marqueeBrands').innerHTML = marq(brandNames.slice(0, 15));
+  document.getElementById('marqueeCats').innerHTML = marq(catNames);
+
+  /* carusel arome */
+  const PICKS = ['ds-blueberry-blast', 'bonche-vanilla', 'mh-rocketman', 'ds-supernova',
+    'umbra-pinkman-136', 'nash-para-31', 'sap-italian-tiramisu', 'ds-raiden', 'bb-ekzo-mango',
+    'deus-champagne', 'sebb-raspberry-rafaello', 'el-mulled-wine', 'banger-peach-maracuja',
+    'sarma-baikal'];
+  const fcHtml = PICKS.map(id => {
+    const f = DB.flavors.find(x => x.id === id);
+    if (!f) return '';
+    const b = DB.brands[f.b];
+    const price = Math.min(...f.v.map(v => v[1]));
+    return `<a class="fc-card" href="catalog.html#/aroma/${f.id}">
+      <span class="fc-tile" style="background:linear-gradient(150deg,${b.color},#12100a)">
+        ${f.n.charAt(0)}<img src="images/${f.id}.jpg" alt="" loading="lazy" onerror="this.remove()">
+      </span>
+      <span class="fc-body">
+        <span class="fc-name">${f.n}</span>
+        <span class="fc-brand">${b.name}</span>
+        <span class="fc-price">de la ${price} lei</span>
+      </span>
+    </a>`;
+  }).join('');
+  document.getElementById('flavorTrack').innerHTML = fcHtml + fcHtml;
+
+  /* jurnal — noutăți */
+  const NEWS = [
+    { tag: 'Nou în catalog', date: 'August 2026', h: '367 de arome, toate degustate', p: 'Catalogul complet e live: fiecare aromă cu note, intensități și sfatul mixologului.' },
+    { tag: 'Mixul lunii', date: 'August 2026', h: 'Limonadă roz cu busuioc', p: 'Darkside Raiden + zmeură Heven + Lemon Shock. Rețeta completă în secțiunea Mixuri.' },
+    { tag: 'Ghid', date: 'Sfat de master', h: 'Regula 60 / 30 / 10', p: 'Baza dulce, fructul secundar și accentul. Proporția care nu dă greș niciodată în creuzet.' },
+    { tag: 'Comunitate', date: 'Funcție nouă', h: 'Notează și lasă impresii', p: 'Fiecare aromă și fiecare mix pot fi notate cu stele și impresii, direct pe pagina lor.' },
+    { tag: 'Dark leaf', date: 'Școala fumului', h: 'De ce mușcă frunza dark?', p: 'Nicotina din frunza maturată cere porții mici și căldură blândă. Ghidul complet, în catalog.' },
+    { tag: 'Curiozitate', date: 'Da, există', h: 'Bonche Salami — l-am descris', p: 'Cea mai controversată aromă din industrie are pagină la noi. Umami în creuzet, serios.' },
+  ];
+  const jrHtml = NEWS.map(n => `<article class="jr-card">
+      <span class="jr-meta"><span class="jr-tag">${n.tag}</span><span class="jr-date">${n.date}</span></span>
+      <h3>${n.h}</h3><p>${n.p}</p>
+    </article>`).join('');
+  document.getElementById('newsTrack').innerHTML = jrHtml + jrHtml;
+
+  if (window.NARGO_bindMagnetic) NARGO_bindMagnetic(document);
   if (reduced) {
     document.body.classList.add('no-motion');
     document.getElementById('glow').style.opacity = .8;
